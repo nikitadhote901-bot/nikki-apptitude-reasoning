@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#713db1">
+<meta name="description" content="Nikki Aptitude & Reasoning - learn, practise and track your placement preparation.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/bunni-192.png">
+<link rel="apple-touch-icon" href="icons/bunni-192.png">
+<title>Nikki Aptitude & Reasoning</title>
+<style>
+:root{--purple:#713db1;--deep:#4d247f;--lav:#f2eaff;--pink:#ffe8f2;--ink:#30223f;--muted:#786b86;--white:#fff;--green:#23865b;--red:#b84b61}
+*{box-sizing:border-box}body{margin:0;background:#faf7ff;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#54258a,#8e5bd0);color:white;padding:22px 18px 18px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;border-radius:18px;background:#fff;padding:4px}
+h1{font-size:20px;margin:0}header p{margin:5px 0 0;color:#f1e8ff;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.welcome{background:white;border:1px solid #eee4fa;border-radius:20px;padding:16px;margin-top:14px;box-shadow:0 5px 20px #5630800d}
+h2{font-size:19px;margin:5px 0 12px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.stat{background:var(--lav);padding:12px;border-radius:14px;text-align:center}.stat b{display:block;color:var(--deep);font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eadff5;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#887b96;font-size:11px;padding:5px 8px;border-radius:12px}nav button.active{color:var(--purple);background:var(--lav);font-weight:700}nav span{display:block;font-size:19px;margin-bottom:2px}
+button,.btn{cursor:pointer;border:0;border-radius:13px;background:var(--purple);color:white;padding:12px 15px;font-weight:650;font-size:14px}
+button.secondary{background:var(--lav);color:var(--deep)}button:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.topic,.question,.lessonbox{background:#fff;border:1px solid #eee5f7;border-radius:16px;padding:14px}.tile{min-height:105px}.tile .emoji{font-size:25px}.tile b{display:block;margin:5px 0}.topic{display:flex;align-items:center;gap:10px;margin:8px 0;padding:12px}.topic .num{background:var(--lav);color:var(--deep);border-radius:10px;padding:7px 9px;font-weight:700}.topic div:nth-child(2){flex:1}.topic small{display:block;color:var(--muted);margin-top:3px}
+select{width:100%;padding:12px;border:1px solid #e3d6f1;border-radius:12px;background:#fff;color:var(--ink);font:inherit;margin:6px 0 12px}
+.option{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid #e6dcef;margin:8px 0;font-weight:500}.option.selected{border:2px solid var(--purple);background:var(--lav)}.option.correct{border-color:var(--green);background:#e8f7ef}.option.wrong{border-color:var(--red);background:#fff0f2}
+.progress{height:10px;background:#eadff5;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#8e5bd0,#d18bd9);width:0}
+.pill{display:inline-block;background:var(--lav);color:var(--deep);padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}
+.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.feedback{padding:12px;border-radius:12px;margin-top:10px;background:#f4effb;font-size:14px}.barrow{display:flex;justify-content:space-between;margin:12px 0 5px;font-size:13px}
+footer{text-align:center;color:#93869f;font-size:11px;padding:20px}
+@media(min-width:600px){main{padding-top:24px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><img class="logo" src="icons/bunni-192.png" alt="Bunni mascot"><div><h1>Nikki Aptitude & Reasoning</h1><p>Learn • Practise • Improve • Succeed 💜</p></div></div></header>
+<main id="app">
+<section id="home" class="page">
+ <div class="welcome"><div style="font-size:27px">Hello, Nikki! 🐰</div><p class="muted">Bunni says: little steps make big achievements.</p>
+ <div class="stats"><div class="stat"><b id="topicsCount">20</b><span>Topics</span></div><div class="stat"><b id="doneCount">0</b><span>Questions tried</span></div><div class="stat"><b id="accuracy">0%</b><span>Accuracy</span></div></div></div>
+ <h2 style="margin-top:20px">Choose your adventure</h2><div class="grid">
+ <button class="tile secondary" onclick="openCategory('Aptitude')"><div class="emoji">🧮</div><b>Quantitative Aptitude</b><small>Maths & calculations</small></button>
+ <button class="tile secondary" onclick="openCategory('Reasoning')"><div class="emoji">🧩</div><b>Logical Reasoning</b><small>Patterns & logic</small></button>
+ </div>
+ <div class="welcome"><h2>🎯 Daily goal</h2><p class="muted">Try 10 questions today. Consistent practice builds confidence.</p><div class="progress"><i id="dailyBar"></i></div><p class="muted" id="dailyText">0 of 10 questions completed</p></div>
+ <div class="welcome"><h2>✨ Quick start</h2><button style="width:100%" onclick="openTopic('Aptitude','Percentage')">Continue: Percentage</button></div>
+</section>
+<section id="topics" class="page hidden"><h2 id="topicHeading">Topics</h2><p class="muted">Choose a chapter to learn its concepts and practise questions.</p><div id="topicList"></div></section>
+<section id="learn" class="page hidden"><span class="pill">LEARN</span><h2 id="learnTitle"></h2><div id="lessonContent" class="lessonbox"></div><div class="actions"><button class="secondary" onclick="showPage('topics')">All topics</button><button onclick="startPractice()">Practise 50 questions →</button></div></section>
+<section id="practice" class="page hidden"><div class="barrow"><span class="pill" id="modeLabel">PRACTICE</span><span id="qCount" class="muted">Question 1 / 50</span></div><div class="progress"><i id="qProgress"></i></div><div class="question" style="margin-top:14px"><h2 id="questionText"></h2><div id="options"></div><div id="feedback" class="feedback hidden"></div><div class="actions"><button id="checkBtn" onclick="checkAnswer()" disabled>Check answer</button><button id="nextBtn" class="secondary hidden" onclick="nextQuestion()">Next question</button></div></div><p class="muted" id="scoreLine"></p></section>
+<section id="test" class="page hidden"><h2>📝 Mock test</h2><p class="muted">A mixed 20-question timed test covering aptitude and reasoning.</p><div class="welcome"><div class="stats"><div class="stat"><b>20</b><span>Questions</span></div><div class="stat"><b>20 min</b><span>Time limit</span></div><div class="stat"><b>4</b><span>Options each</span></div></div><p class="muted">The timer starts when you press begin. Your result will be shown at the end.</p><button style="width:100%" onclick="beginMock()">Begin mock test</button></div></section>
+<section id="progress" class="page hidden"><h2>🏆 My progress</h2><div class="welcome"><div class="stats"><div class="stat"><b id="pAttempt">0</b><span>Attempted</span></div><div class="stat"><b id="pCorrect">0</b><span>Correct</span></div><div class="stat"><b id="pAccuracy">0%</b><span>Accuracy</span></div></div></div><div class="welcome"><h2>Topic-wise performance</h2><div id="topicStats" class="muted">Complete some practice questions to see your results.</div></div><div class="welcome"><h2>Recent sessions</h2><div id="sessions" class="muted">No sessions yet. Your progress will appear here.</div></div></section>
+<footer>Made with 💜 for Nikki • Bunni's Study World 🐰</footer>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Home</button>
+<button data-page="topics" onclick="openCategory('Aptitude')"><span>📚</span>Learn</button>
+<button data-page="practice" onclick="openTopic('Aptitude','Percentage');startPractice()"><span>✏️</span>Practice</button>
+<button data-page="test" onclick="showPage('test')"><span>⏱️</span>Test</button>
+<button data-page="progress" onclick="renderProgress();showPage('progress')"><span>📈</span>Progress</button>
+</nav>
+<script>
+const syllabus={
+Aptitude:["Number System","Percentage","Profit & Loss","Ratio & Proportion","Average","Time & Work","Time, Speed & Distance","Simple & Compound Interest","Mixtures & Alligation","Data Interpretation"],
+Reasoning:["Number Series","Alphabet Series","Coding & Decoding","Blood Relations","Direction Sense","Seating Arrangement","Syllogism","Analogy","Classification","Puzzles"]
+};
+const lessons={
+"Percentage":`<h3>What is percentage?</h3><p>Percentage means a value out of 100.</p><p><b>Formula:</b> Percentage = (Part ÷ Total) × 100</p><h3>Example</h3><p>Find 20% of 150.</p><p>20 ÷ 100 × 150 = <b>30</b></p><h3>Tip</h3><p>10% means divide by 10; 5% is half of 10%.</p>`,
+"Number Series":`<h3>What is a number series?</h3><p>A sequence of numbers that follows a pattern.</p><h3>Example</h3><p>2, 4, 8, 16, ?</p><p>Each number is multiplied by 2. Answer: <b>32</b>.</p><h3>Tip</h3><p>Check addition, subtraction, multiplication, division and square patterns.</p>`
+};
+let category='Aptitude',topic='Percentage',questions=[],index=0,selected=-1,score=0,mode='practice',mockEnd=0,mockTimer=null;
+let stats=JSON.parse(localStorage.getItem('nikkiStats')||'{"attempted":0,"correct":0,"topics":{},"sessions":[]}');
+function save(){localStorage.setItem('nikkiStats',JSON.stringify(stats));}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='home')renderHome();if(id==='progress')renderProgress();}
+function openCategory(c){category=c;document.getElementById('topicHeading').textContent=c==='Aptitude'?'🧮 Quantitative Aptitude':'🧩 Logical Reasoning';let list=document.getElementById('topicList');list.innerHTML='';syllabus[c].forEach((t,i)=>{let d=document.createElement('button');d.className='topic';d.style.width='100%';d.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><span style="text-align:left"><b>${t}</b><small>Learn concepts • examples • 50 questions</small></span><span>›</span>`;d.onclick=()=>openTopic(c,t);list.appendChild(d)});showPage('topics');}
+function openTopic(c,t){category=c;topic=t;document.getElementById('learnTitle').textContent=t;document.getElementById('lessonContent').innerHTML=lessons[t]||`<h3>${t}</h3><p>Learn the basic concept, identify the common question patterns, and practise step by step.</p><h3>How to prepare</h3><ol><li>Understand the definition and key rules.</li><li>Study solved examples.</li><li>Try questions without looking at the answer.</li><li>Review every explanation.</li></ol><p><b>Note:</b> This starter version has full sample lessons for Percentage and Number Series. Other chapter lessons can be added as the course is expanded.</p>`;showPage('learn');}
+function rand(n){return Math.floor(Math.random()*n)}
+function makeQuestions(t,c){let arr=[];for(let k=0;k<50;k++){let a,b,ans,q,exp,opts;
+if(t==='Percentage'){let p=[5,10,15,20,25,30,40,50,60,75][rand(10)],n=(rand(18)+3)*10;ans=p*n/100;q=`What is ${p}% of ${n}?`;exp=`${p}/100 × ${n} = ${ans}.`;opts=[ans,ans+5,Math.max(0,ans-5),ans+10];}
+else if(t==='Number Series'){let start=rand(8)+2,mul=rand(2)===0?2:3;ans=start*Math.pow(mul,4);q=`Find the next number: ${[0,1,2,3].map(i=>start*Math.pow(mul,i)).join(', ')}, ?`;exp=`Each term is multiplied by ${mul}. The next number is ${ans}.`;opts=[ans,ans+start,ans-mul,ans+2*start];}
+else if(t==='Average'){a=rand(30)+10;b=rand(30)+10;let c1=rand(30)+10;ans=(a+b+c1)/3;q=`Find the average of ${a}, ${b} and ${c1}.`;exp=`Add the numbers and divide by 3: (${a}+${b}+${c1}) ÷ 3 = ${ans}.`;opts=[ans,ans+2,ans-2,ans+5];}
+else if(t==='Profit & Loss'){a=rand(90)+20;let p=[10,20,25,30][rand(4)];ans=a*(100+p)/100;q=`An item costs ₹${a}. If the profit is ${p}%, what is its selling price?`;exp=`Selling price = ${a} × (100+${p})/100 = ₹${ans}.`;opts=[ans,ans-10,ans+10,a];}
+else if(t==='Ratio & Proportion'){a=rand(8)+2;b=rand(8)+2;let m=rand(10)+2;ans=a*m;q=`If the ratio is ${a}:${b} and the second quantity is ${b*m}, what is the first quantity?`;exp=`One part = ${b*m} ÷ ${b} = ${m}; first quantity = ${a} × ${m} = ${ans}.`;opts=[ans,ans+1,Math.max(1,ans-1),ans+2];}
+else if(t==='Alphabet Series'){a=rand(15)+1;ans=a+2;q=`If the alphabet positions increase by 2, what comes after letter ${String.fromCharCode(64+a)}?`;exp=`Move two letters forward from ${String.fromCharCode(64+a)} to ${String.fromCharCode(64+ans)}.`;opts=[ans,ans+1,ans-1,ans+2];}
+else if(t==='Coding & Decoding'){a=rand(20)+1;ans=a+1;q=`If CAT is coded by moving each letter one step forward (DBU), how is a letter at position ${a} coded?`;exp=`Move one position forward: ${a} becomes ${ans}.`;opts=[ans,ans+2,a,Math.max(1,a-1)];}
+else {let step=rand(8)+2;ans=step*5;q=`Find the next number: ${step}, ${step*2}, ${step*3}, ${step*4}, ?`;exp=`Add ${step} each time. The answer is ${ans}.`;opts=[ans,ans+step,ans-step,ans+2*step];}
+opts=[...new Set(opts)];while(opts.length<4)opts.push(ans+opts.length+rand(5)+1);opts=opts.slice(0,4).sort(()=>Math.random()-.5);arr.push({q,opts,a:ans,e:exp});}
+return arr;}
+function startPractice(){mode='practice';questions=makeQuestions(topic,category);index=0;score=0;selected=-1;showQuestion();showPage('practice');}
+function beginMock(){mode='mock';let apt=makeQuestions('Percentage','Aptitude').slice(0,10),rea=makeQuestions('Number Series','Reasoning').slice(0,10);questions=apt.concat(rea).sort(()=>Math.random()-.5);index=0;score=0;mockEnd=Date.now()+20*60*1000;showQuestion();showPage('practice');document.getElementById('modeLabel').textContent='TIMED MOCK';clearInterval(mockTimer);mockTimer=setInterval(()=>{let s=Math.max(0,Math.ceil((mockEnd-Date.now())/1000));document.getElementById('scoreLine').textContent=`Time remaining: ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s===0)finishSession();},1000);}
+function showQuestion(){selected=-1;document.getElementById('questionText').textContent=questions[index].q;document.getElementById('qCount').textContent=`Question ${index+1} / ${questions.length}`;document.getElementById('qProgress').style.width=((index)/questions.length*100)+'%';document.getElementById('feedback').classList.add('hidden');document.getElementById('checkBtn').classList.remove('hidden');document.getElementById('checkBtn').disabled=true;document.getElementById('nextBtn').classList.add('hidden');let el=document.getElementById('options');el.innerHTML='';questions[index].opts.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=['A','B','C','D'][i]+'. '+o;b.onclick=()=>{selected=i;[...el.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('checkBtn').disabled=false};el.appendChild(b)});document.getElementById('scoreLine').textContent=`Score: ${score}`;}
+function checkAnswer(){let item=questions[index],correct=Number(item.opts[selected])===Number(item.a);if(correct)score++;stats.attempted++;if(correct)stats.correct++;let key=topic;stats.topics[key]??={attempted:0,correct:0};stats.topics[key].attempted++;if(correct)stats.topics[key].correct++;save();[...document.getElementById('options').children].forEach((b,i)=>{if(Number(item.opts[i])===Number(item.a))b.classList.add('correct');else if(i===selected)b.classList.add('wrong')});let f=document.getElementById('feedback');f.innerHTML=`<b>${correct?'Correct! 🎉':'Good try! Keep going.'}</b><br>${item.e}`;f.classList.remove('hidden');document.getElementById('checkBtn').classList.add('hidden');document.getElementById('nextBtn').classList.remove('hidden');document.getElementById('scoreLine').textContent=`Score: ${score} / ${index+1}`;renderHome();}
+function nextQuestion(){if(index<questions.length-1){index++;showQuestion()}else finishSession();}
+function finishSession(){clearInterval(mockTimer);stats.sessions.unshift({date:new Date().toLocaleDateString(),topic:mode==='mock'?'Mixed mock test':topic,score,total:questions.length,accuracy:Math.round(score/questions.length*100)});stats.sessions=stats.sessions.slice(0,10);save();alert(`Well done! You scored ${score} out of ${questions.length} (${Math.round(score/questions.length*100)}%).`);renderProgress();showPage('progress');}
+function renderHome(){document.getElementById('doneCount').textContent=stats.attempted;document.getElementById('accuracy').textContent=stats.attempted?Math.round(stats.correct/stats.attempted*100)+'%':'0%';let daily=Math.min(10,stats.attempted);document.getElementById('dailyBar').style.width=daily*10+'%';document.getElementById('dailyText').textContent=`${daily} of 10 questions completed (all-time count shown in this starter version)`;}
+function renderProgress(){document.getElementById('pAttempt').textContent=stats.attempted;document.getElementById('pCorrect').textContent=stats.correct;document.getElementById('pAccuracy').textContent=stats.attempted?Math.round(stats.correct/stats.attempted*100)+'%':'0%';let ts=document.getElementById('topicStats');let entries=Object.entries(stats.topics);ts.innerHTML=entries.length?entries.map(([k,v])=>`<div class="barrow"><b>${k}</b><span>${v.correct}/${v.attempted} correct</span></div><div class="progress"><i style="width:${Math.round(v.correct/v.attempted*100)}%"></i></div>`).join(''):'Complete some practice questions to see your results.';document.getElementById('sessions').innerHTML=stats.sessions.length?stats.sessions.map(s=>`<p>${s.date} · ${s.topic}: <b>${s.score}/${s.total}</b> (${s.accuracy}%)</p>`).join(''):'No sessions yet. Your progress will appear here.';}
+renderHome();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+</script>
+</body></html>
