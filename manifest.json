@@ -1,0 +1,25 @@
+{
+  "name": "Nikki Aptitude & Reasoning",
+  "short_name": "Nikki A&R",
+  "description": "Learn, practise and track placement preparation with Bunni.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7ff",
+  "theme_color": "#713db1",
+  "icons": [
+    {
+      "src": "icons/bunni-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/bunni-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
